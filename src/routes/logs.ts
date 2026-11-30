@@ -33,7 +33,7 @@ export async function handleLogsRoute(req, res) {
         res.end(JSON.stringify(newLogs));
         console.log(newLogs, "NEW SERVICE ADDED!");
         return;
-    }
+    };
 
 
     if (req.method === "DELETE") {
@@ -109,8 +109,11 @@ export async function handleLogsRoute(req, res) {
     }
 
         //data joined from sales table
-    const allLogs = db.prepare(`
-    SELECT * FROM logs`).all();
-    res.end(JSON.stringify(allLogs));
+    const page = Number(address.searchParams.get("page") || 1);
+    const limit = Number(address.searchParams.get("limit") || 100);
+    const offset = (page - 1) * limit;
+
+    const paginatedLogs = results.slice(offset, offset + limit);
+    res.end(JSON.stringify(paginatedLogs));
     return;
 };
