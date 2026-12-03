@@ -5,9 +5,11 @@ import { handleServicesRoute } from "./routes/services";
 import { handleSalesRoutes } from "./routes/sales";
 import { handleUsersRoutes } from "./routes/users";
 import { handleLogsRoute } from "./routes/logs";
+import { handleLoginRoute } from "./routes/login";
 import { time, timeStamp } from "node:console";
 import path from "node:path/win32";
 import { db } from "./data/db";
+
 
 runMigrationsAndSeeds()
 let defineTimeStamp = `[${new Date().toLocaleString()}]`;
@@ -28,7 +30,7 @@ const server = createServer((req, res) => {
 
 
     // Serve HTML Dashboard
-    if (pathname === "/" || pathname === "/home") {
+    if (pathname === "/" || pathname === "/login") {
         const home = readFileSync("public/index.html", "utf-8");
         res.setHeader("Content-Type", "text/html");
         res.end(home);
@@ -40,6 +42,11 @@ const server = createServer((req, res) => {
         const css = readFileSync("public/index.css", "utf-8");
         res.setHeader("Content-Type", "text/css");
         res.end(css);
+        return;
+    }
+
+    if (pathname === "/api/login") {
+        handleLoginRoute(req, res);
         return;
     }
 

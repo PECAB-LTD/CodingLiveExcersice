@@ -1,7 +1,7 @@
 import { json, text } from "node:stream/consumers";
 import { db } from "../data/db";
 
-export async function handleLoginRoute(req, res) {
+export function handleLoginRoute(req, res) {
 
     //unsupported methods block
 
@@ -28,7 +28,7 @@ export async function handleLoginRoute(req, res) {
         const passLogin = 
 
 
-    }
+    };
 
 
     //const logDateText = address.searchParams.get("date")
