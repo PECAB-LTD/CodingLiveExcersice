@@ -50,6 +50,13 @@ const server = createServer((req, res) => {
         return;
     }
 
+     if (pathname === "/index.js") {
+        const js = readFileSync("public/index.js", "utf-8");
+        res.setHeader("Content-Type", "application/javascript");
+        res.end(js);
+        return;
+    }
+
     // HTML Page: Services
     if (pathname === "/services") {
         const services = readFileSync("public/services.html", "utf-8");

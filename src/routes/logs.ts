@@ -59,7 +59,7 @@ export async function handleLogsRoute(req, res) {
         res.statusCode = 200;
         res.end(JSON.stringify({ message: "Logs deleted successfully", id: logId }));
         return;
-    }
+    };
 
     //url parameters for filtering services
     const address = new URL(req.url, "http://127.0.0.1:3000");

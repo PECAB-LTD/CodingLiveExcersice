@@ -52,28 +52,28 @@ loadBtn.addEventListener("click", async () => {
 });
 
 nextBtn.addEventListener("click", async () => {
-        // 1. Fetch data
-        currentPage++;
+    // 1. Fetch data
+    currentPage++;
 
-        const res = await fetch("/api/logs?" + "page=" + currentPage + "&limit=" + pageLimit);
-        const logs = await res.json();
+    const res = await fetch("/api/logs?" + "page=" + currentPage + "&limit=" + pageLimit);
+    const logs = await res.json();
 
-        // 2. Clear old rows
-        tbody.innerHTML = "";
+    // 2. Clear old rows
+    tbody.innerHTML = "";
 
-        // 3. Insert each row cleanly under the column headers
-        for (const log of logs) {
-            const row = document.createElement("tr");
-            row.innerHTML = `
+    // 3. Insert each row cleanly under the column headers
+    for (const log of logs) {
+        const row = document.createElement("tr");
+        row.innerHTML = `
             <td>${log.id}</td>
             <td>${log.date_time}</td>
             <td>${log.path}</td>
             <td>${log.method}</td>
         `;
-            tbody.appendChild(row);
+        tbody.appendChild(row);
 
-        }
-    });
+    }
+});
 
 searchLogs.addEventListener("click", async () => {
     let currentPage = 1;

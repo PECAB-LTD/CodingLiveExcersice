@@ -1,13 +1,23 @@
-const email = document.getElementById("email");
+const email = document.getElementById("userName");
 const password = document.getElementById("passWord");
 const loginBtn = document.getElementById("loginBtn");
-const loginMessage = document.getElementById("loginMessage");
-const insertMessage = document.createElement("p");
-const success = inserMessage.innerText = "Login Successful";
-const fail = inserMessage.innerText = "Login Failed";
+const loginMessageSection = document.getElementById("loginMessage");
 
-loginBtn.addEventListener("click", () => {
+
+loginBtn.addEventListener("click", async () => {
+    loginMessageSection.innerHTML = ""; // Clear previous messages
     const emailValue = email.value;
+
     const passwordValue = password.value;
 
-    const res = await fetch("/api/logs?page=" + currentPage + "&limit=" + pageLimit);
+    const res = await fetch("/api/login?email=" + emailValue + "&passW=" + passwordValue);
+
+    const loginResponse = await res.json();
+
+    let row = document.createElement("p");
+
+    row.innerHTML = `<p>${loginResponse.message || loginResponse.error}</p>`;
+
+    loginMessageSection.appendChild(row);
+
+});
